@@ -32,6 +32,8 @@ public class RagNaif {
                 .apiKey(cle)
                 .modelName("gemini-3.5-flash-lite")
                 .temperature(0.3)
+                .logRequests(true)
+                .logResponses(true)
                 .build();
 
         DocumentParser documentParser = new ApacheTikaDocumentParser();
