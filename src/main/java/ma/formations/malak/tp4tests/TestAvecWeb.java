@@ -27,8 +27,12 @@ import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
 import dev.langchain4j.web.search.WebSearchEngine;
 import dev.langchain4j.web.search.tavily.TavilyWebSearchEngine;
 
+
 import java.util.List;
 import java.util.Scanner;
+import dev.langchain4j.rag.query.router.LanguageModelQueryRouter;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TestAvecWeb {
 
@@ -70,8 +74,11 @@ public class TestAvecWeb {
                 .webSearchEngine(webSearchEngine)
                 .build();
 
-        QueryRouter queryRouter = new DefaultQueryRouter(contentRetriever, webContentRetriever);
-
+        //QueryRouter queryRouter = new DefaultQueryRouter(contentRetriever, webContentRetriever);
+        Map<ContentRetriever, String> descriptions = new HashMap<>();
+        descriptions.put(contentRetriever, "Support de cours sur l'intelligence artificielle : fine-tuning, RAG, embeddings, LangChain4j");
+        descriptions.put(webContentRetriever, "Recherche sur le Web pour les informations récentes et l'actualité");
+        QueryRouter queryRouter = new LanguageModelQueryRouter(model, descriptions);
         RetrievalAugmentor retrievalAugmentor = DefaultRetrievalAugmentor.builder()
                 .queryRouter(queryRouter)
                 .build();
